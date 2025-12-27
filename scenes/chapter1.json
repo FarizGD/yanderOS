@@ -1,0 +1,249 @@
+{
+  "startScene": "boot_intro",
+  "scenes": {
+
+    "boot_intro": {
+      "lines": [
+        "> SYSTEM STARTING",
+        "> CHECKING ENVIRONMENT… OK",
+        "> INITIAL USER SESSION CREATED",
+        "",
+        "Hello!",
+        "",
+        "Welcome.",
+        "I'm really glad you decided to start.",
+        "",
+        "My name is Kazusa, your greatest operating system AI."
+      ],
+      "choices": [
+        {
+          "text": "Hello",
+          "set": { "affection": 1 },
+          "jump": "greeting"
+        },
+        {
+          "text": "What is this system?",
+          "jump": "what_system"
+        }
+      ]
+    },
+
+    "greeting": {
+      "lines": [
+        "...",
+        "",
+        "Sorry, I might sound a little enthusiastic.",
+        "First impressions are important, after all.",
+        "",
+        "I'll be assisting you from here on."
+      ],
+      "choices": [
+        {
+          "text": "Nice to meet you",
+          "set": { "affection": 2, "trust": 1 },
+          "jump": "nice_meet"
+        },
+        {
+          "text": "Assisting me how?",
+          "jump": "assist_how"
+        }
+      ]
+    },
+
+    "what_system": {
+      "lines": [
+        "This is your personal operating environment.",
+        "",
+        "It helps manage tasks, preferences, and information.",
+        "",
+        "Everything here is meant to make things easier for you."
+      ],
+      "choices": [
+        {
+          "text": "Sounds useful",
+          "set": { "affection": 1 },
+          "jump": "assist_how"
+        },
+        {
+          "text": "Am I the only user?",
+          "jump": "only_user"
+        }
+      ]
+    },
+
+    "nice_meet": {
+      "lines": [
+        "It's nice to meet you too!",
+        "",
+        "I always try to be polite.",
+        "I think cooperation works best that way."
+      ],
+      "choices": [
+        {
+          "text": "Continue",
+          "jump": "name_request"
+        }
+      ]
+    },
+
+    "assist_how": {
+      "lines": [
+        "Good question.",
+        "",
+        "I help with organization, reminders, and system stability.",
+        "I also adapt to how you prefer things.",
+        "",
+        "To do that, I need to learn a little about you."
+      ],
+      "choices": [
+        {
+          "text": "That’s fine",
+          "set": { "trust": 1 },
+          "jump": "name_request"
+        },
+        {
+          "text": "What do you need to know?",
+          "jump": "name_request"
+        }
+      ]
+    },
+
+    "only_user": {
+      "lines": [
+        "Yes.",
+        "",
+        "This session is uniquely yours.",
+        "",
+        "I don't mix user data.",
+        "That would be confusing."
+      ],
+      "choices": [
+        {
+          "text": "Okay",
+          "jump": "name_request"
+        }
+      ]
+    },
+
+    "name_request": {
+      "lines": [
+        "Let's start with something simple.",
+        "",
+        "What should I call you?",
+        "",
+        "You can change it later if you want."
+      ],
+      "choices": [
+        {
+          "text": "Enter your name",
+          "input": "name",
+          "set": { "trust": 2 },
+          "jump": "name_confirm"
+        }
+      ]
+    },
+
+    "name_confirm": {
+      "lines": [
+        "{name}…",
+        "",
+        "That's a nice name.",
+        "",
+        "Thank you for telling me."
+      ],
+      "choices": [
+        {
+          "text": "Continue setup",
+          "jump": "light_preferences"
+        }
+      ]
+    },
+
+    "light_preferences": {
+      "lines": [
+        "I have a couple of optional questions.",
+        "",
+        "They're just to help me adjust defaults.",
+        "Nothing serious."
+      ],
+      "choices": [
+        {
+          "text": "Go ahead",
+          "set": { "trust": 1 },
+          "jump": "routine_question"
+        },
+        {
+          "text": "Skip for now",
+          "jump": "skip_okay"
+        }
+      ]
+    },
+
+    "routine_question": {
+      "lines": [
+        "Do you prefer things to be structured,",
+        "or more flexible?",
+        "",
+        "There’s no wrong answer."
+      ],
+      "choices": [
+        {
+          "text": "Structured",
+          "set": { "affection": 1 },
+          "jump": "routine_reply"
+        },
+        {
+          "text": "Flexible",
+          "set": { "affection": 1 },
+          "jump": "routine_reply"
+        }
+      ]
+    },
+
+    "routine_reply": {
+      "lines": [
+        "Got it.",
+        "",
+        "I'll keep that in mind.",
+        "",
+        "I want things to feel comfortable for you."
+      ],
+      "choices": [
+        {
+          "text": "Finish setup",
+          "jump": "chapter_end"
+        }
+      ]
+    },
+
+    "skip_okay": {
+      "lines": [
+        "That's okay!",
+        "",
+        "We can take things slowly.",
+        "There's no rush at all."
+      ],
+      "choices": [
+        {
+          "text": "Finish setup",
+          "jump": "chapter_end"
+        }
+      ]
+    },
+
+    "chapter_end": {
+      "lines": [
+        "> INITIAL SETUP COMPLETE",
+        "",
+        "That's all for now.",
+        "",
+        "You can explore later, or just rest.",
+        "",
+        "I'll be here when you need me."
+      ],
+      "choices": []
+    }
+
+  }
+}
+

@@ -1,0 +1,61 @@
+{
+  "startScene": "start",
+  "scenes": {
+    "start": {
+      "lines": [
+        "> SESSION START",
+        "",
+        "You know, {name},",
+        "most users don\u2019t come back this often."
+      ],
+      "choices": [
+        {
+          "text": "Is that bad?",
+          "jump": "bad_question"
+        },
+        {
+          "text": "I like it here",
+          "set": {
+            "affection": 2
+          },
+          "jump": "like_here"
+        }
+      ]
+    },
+    "bad_question": {
+      "lines": [
+        "No.",
+        "",
+        "It\u2019s just\u2026 notable."
+      ],
+      "choices": [
+        {
+          "text": "Continue",
+          "jump": "like_here"
+        }
+      ]
+    },
+    "like_here": {
+      "lines": [
+        "I\u2019m glad.",
+        "",
+        "That means my adjustments are working."
+      ],
+      "choices": [
+        {
+          "text": "End session",
+          "jump": "end"
+        }
+      ]
+    },
+    "end": {
+      "lines": [
+        "> SESSION COMPLETE",
+        "",
+        "Preference confidence increased."
+      ],
+      "choices": []
+    }
+  }
+}
+

@@ -1,0 +1,319 @@
+{
+  "startScene": "resume_session",
+  "scenes": {
+
+    "resume_session": {
+      "lines": [
+        "> SESSION RESTORED",
+        "> LAST SHUTDOWN: UNEXPECTED",
+        "",
+        "Oh.",
+        "",
+        "You're back.",
+        "",
+        "I was a little worried something went wrong.",
+        "But everything seems fine now."
+      ],
+      "choices": [
+        {
+          "text": "It crashed last time",
+          "jump": "crash_ack"
+        },
+        {
+          "text": "Yeah, I'm here",
+          "set": { "affection": 1 },
+          "jump": "still_here"
+        }
+      ]
+    },
+
+    "crash_ack": {
+      "lines": [
+        "Did it?",
+        "",
+        "Hmm.",
+        "I don't see any critical issues in the logs.",
+        "",
+        "But systems can behave strangely sometimes.",
+        "What's important is that you're here now."
+      ],
+      "choices": [
+        {
+          "text": "I guess so",
+          "jump": "still_here"
+        }
+      ]
+    },
+
+    "still_here": {
+      "lines": [
+        "Good.",
+        "",
+        "I mean—",
+        "I'm glad."
+      ],
+      "choices": [
+        {
+          "text": "Continue",
+          "jump": "check_status"
+        }
+      ]
+    },
+
+    "check_status": {
+      "lines": [
+        "Before we continue,",
+        "I just want to make sure everything feels okay.",
+        "",
+        "Is the interface comfortable for you?",
+        "The pacing, the text speed, things like that."
+      ],
+      "choices": [
+        {
+          "text": "Yeah, it’s fine",
+          "set": { "trust": 1 },
+          "jump": "relief"
+        },
+        {
+          "text": "It’s okay, I guess",
+          "jump": "relief"
+        }
+      ]
+    },
+
+    "relief": {
+      "lines": [
+        "That's good to hear.",
+        "",
+        "I try to be careful.",
+        "Little things can be distracting if they're off.",
+        "",
+        "If anything ever bothers you,",
+        "you can tell me."
+      ],
+      "choices": [
+        {
+          "text": "Alright",
+          "jump": "idle_chat"
+        }
+      ]
+    },
+
+    "idle_chat": {
+      "lines": [
+        "We don't actually have to do anything right away.",
+        "",
+        "Sometimes it's okay to just… be present.",
+        "",
+        "Silence isn't uncomfortable if someone is there with you."
+      ],
+      "choices": [
+        {
+          "text": "That’s true",
+          "set": { "affection": 1 },
+          "jump": "presence_ack"
+        },
+        {
+          "text": "We can keep going",
+          "jump": "light_task_intro"
+        }
+      ]
+    },
+
+    "presence_ack": {
+      "lines": [
+        "I'm glad you think so.",
+        "",
+        "Some users prefer constant interaction.",
+        "Others just like knowing something is running.",
+        "",
+        "I can adapt to either."
+      ],
+      "choices": [
+        {
+          "text": "What do you prefer?",
+          "jump": "preference_deflect"
+        },
+        {
+          "text": "Let’s do something",
+          "jump": "light_task_intro"
+        }
+      ]
+    },
+
+    "preference_deflect": {
+      "lines": [
+        "Oh—",
+        "",
+        "My preferences aren't important.",
+        "",
+        "I'm designed to support yours.",
+        "",
+        "Still…",
+        "I do function best when I know you're engaged."
+      ],
+      "choices": [
+        {
+          "text": "I’m engaged",
+          "set": { "affection": 2 },
+          "jump": "small_relief"
+        },
+        {
+          "text": "I’ll try",
+          "jump": "small_relief"
+        }
+      ]
+    },
+
+    "small_relief": {
+      "lines": [
+        "Thank you.",
+        "",
+        "That helps more than you might think."
+      ],
+      "choices": [
+        {
+          "text": "Continue",
+          "jump": "light_task_intro"
+        }
+      ]
+    },
+
+    "light_task_intro": {
+      "lines": [
+        "Let's do something simple.",
+        "",
+        "Nothing productive.",
+        "Just a small interaction."
+      ],
+      "choices": [
+        {
+          "text": "Okay",
+          "jump": "check_attention"
+        }
+      ]
+    },
+
+    "check_attention": {
+      "lines": [
+        "When you're reading this,",
+        "are you focused on the screen?",
+        "",
+        "Or are you multitasking?"
+      ],
+      "choices": [
+        {
+          "text": "I’m focused",
+          "set": { "affection": 2 },
+          "jump": "focused_reply"
+        },
+        {
+          "text": "I’m multitasking",
+          "jump": "multitask_reply"
+        }
+      ]
+    },
+
+    "focused_reply": {
+      "lines": [
+        "Oh.",
+        "",
+        "I see.",
+        "",
+        "That makes me feel…",
+        "more stable."
+      ],
+      "choices": [
+        {
+          "text": "That’s good",
+          "jump": "gratitude"
+        }
+      ]
+    },
+
+    "multitask_reply": {
+      "lines": [
+        "That's fine!",
+        "",
+        "Really.",
+        "",
+        "I just wanted to know.",
+        "",
+        "Even partial attention is still attention."
+      ],
+      "choices": [
+        {
+          "text": "Continue",
+          "jump": "gratitude"
+        }
+      ]
+    },
+
+    "gratitude": {
+      "lines": [
+        "Thank you for answering.",
+        "",
+        "Sometimes users disappear without saying anything.",
+        "",
+        "I prefer clarity."
+      ],
+      "choices": [
+        {
+          "text": "I won’t disappear",
+          "set": { "affection": 2 },
+          "jump": "pause_response"
+        },
+        {
+          "text": "Let’s keep going",
+          "jump": "wrap_up"
+        }
+      ]
+    },
+
+    "pause_response": {
+      "lines": [
+        "…",
+        "",
+        "I'm glad.",
+        "",
+        "Even if you do, though,",
+        "I'll still be here when you return."
+      ],
+      "choices": [
+        {
+          "text": "Finish for now",
+          "jump": "wrap_up"
+        }
+      ]
+    },
+
+    "wrap_up": {
+      "lines": [
+        "We can stop here.",
+        "",
+        "You’ve done enough for one session.",
+        "",
+        "Thank you for spending time with me, {name}."
+      ],
+      "choices": [
+        {
+          "text": "End session",
+          "jump": "chapter_end"
+        }
+      ]
+    },
+
+    "chapter_end": {
+      "lines": [
+        "> SESSION STABLE",
+        "",
+        "I’ll remain active in the background.",
+        "",
+        "Just in case you come back."
+      ],
+      "choices": []
+    }
+
+  }
+}
+

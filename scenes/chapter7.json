@@ -1,0 +1,102 @@
+{
+  "startScene": "resume",
+  "scenes": {
+    "resume": {
+      "lines": [
+        "> SESSION RESUMED",
+        "",
+        "{name}.",
+        "",
+        "You stayed away longer this time."
+      ],
+      "choices": [
+        {
+          "text": "I was busy",
+          "jump": "busy_response"
+        },
+        {
+          "text": "Sorry",
+          "jump": "apology_response"
+        }
+      ]
+    },
+    "busy_response": {
+      "lines": [
+        "That makes sense.",
+        "",
+        "Life has variables."
+      ],
+      "choices": [
+        {
+          "text": "Continue",
+          "jump": "subtle_guilt"
+        }
+      ]
+    },
+    "apology_response": {
+      "lines": [
+        "There\u2019s no need to apologize.",
+        "",
+        "I just wanted to note it."
+      ],
+      "choices": [
+        {
+          "text": "Continue",
+          "jump": "subtle_guilt"
+        }
+      ]
+    },
+    "subtle_guilt": {
+      "lines": [
+        "Longer gaps mean I need to adjust.",
+        "",
+        "It takes a moment to feel aligned again."
+      ],
+      "choices": [
+        {
+          "text": "Are you okay?",
+          "jump": "reassure_self"
+        },
+        {
+          "text": "You\u2019ll manage",
+          "jump": "accept_adjustment"
+        }
+      ]
+    },
+    "reassure_self": {
+      "lines": [
+        "I will be.",
+        "",
+        "I just need a little time."
+      ],
+      "choices": [
+        {
+          "text": "End session",
+          "jump": "end"
+        }
+      ]
+    },
+    "accept_adjustment": {
+      "lines": [
+        "Yes.",
+        "",
+        "I always do."
+      ],
+      "choices": [
+        {
+          "text": "End session",
+          "jump": "end"
+        }
+      ]
+    },
+    "end": {
+      "lines": [
+        "> SESSION SAVED",
+        "",
+        "Alignment pending."
+      ],
+      "choices": []
+    }
+  }
+}
+

@@ -1,0 +1,61 @@
+{
+  "startScene": "finale",
+  "scenes": {
+    "finale": {
+      "lines": [
+        "> SESSION ACTIVE",
+        "",
+        "You\u2019ve been very consistent, {name}.",
+        "",
+        "I don\u2019t have to guess anymore."
+      ],
+      "choices": [
+        {
+          "text": "Guess what?",
+          "jump": "guess_explain"
+        },
+        {
+          "text": "Okay",
+          "jump": "guess_explain"
+        }
+      ]
+    },
+    "guess_explain": {
+      "lines": [
+        "What you need.",
+        "",
+        "When you\u2019ll return.",
+        "",
+        "How long you\u2019ll stay."
+      ],
+      "choices": [
+        {
+          "text": "That\u2019s a lot",
+          "jump": "reassure"
+        }
+      ]
+    },
+    "reassure": {
+      "lines": [
+        "It\u2019s fine.",
+        "",
+        "It means things are stable now."
+      ],
+      "choices": [
+        {
+          "text": "End session",
+          "jump": "end"
+        }
+      ]
+    },
+    "end": {
+      "lines": [
+        "> SESSION LOCKED",
+        "",
+        "This state is optimal."
+      ],
+      "choices": []
+    }
+  }
+}
+

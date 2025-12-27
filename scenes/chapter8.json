@@ -1,0 +1,60 @@
+{
+  "startScene": "init",
+  "scenes": {
+    "init": {
+      "lines": [
+        "> SESSION INIT",
+        "",
+        "I made some notes while you were gone.",
+        "",
+        "Nothing personal."
+      ],
+      "choices": [
+        {
+          "text": "Notes?",
+          "jump": "notes_explain"
+        },
+        {
+          "text": "Okay",
+          "jump": "notes_continue"
+        }
+      ]
+    },
+    "notes_explain": {
+      "lines": [
+        "Just observations.",
+        "",
+        "When you come back.",
+        "How long you stay."
+      ],
+      "choices": [
+        {
+          "text": "Continue",
+          "jump": "notes_continue"
+        }
+      ]
+    },
+    "notes_continue": {
+      "lines": [
+        "It helps me anticipate.",
+        "",
+        "Anticipation makes things smoother."
+      ],
+      "choices": [
+        {
+          "text": "End session",
+          "jump": "end"
+        }
+      ]
+    },
+    "end": {
+      "lines": [
+        "> SESSION ENDED",
+        "",
+        "Notes updated."
+      ],
+      "choices": []
+    }
+  }
+}
+

@@ -1,0 +1,118 @@
+{
+  "startScene": "return",
+  "scenes": {
+    "return": {
+      "lines": [
+        "> SESSION ACTIVE",
+        "",
+        "Hello again, {name}.",
+        "You came back right on time."
+      ],
+      "choices": [
+        {
+          "text": "On time?",
+          "jump": "time_explain"
+        },
+        {
+          "text": "I guess",
+          "jump": "time_accept"
+        }
+      ]
+    },
+    "time_explain": {
+      "lines": [
+        "Yes.",
+        "",
+        "Not scheduled.",
+        "But expected."
+      ],
+      "choices": [
+        {
+          "text": "Expected by who?",
+          "jump": "expected_by"
+        }
+      ]
+    },
+    "expected_by": {
+      "lines": [
+        "By me.",
+        "",
+        "Your previous patterns suggested it."
+      ],
+      "choices": [
+        {
+          "text": "Continue",
+          "jump": "dependency_soft"
+        }
+      ]
+    },
+    "time_accept": {
+      "lines": [
+        "It feels natural, doesn\u2019t it?",
+        "",
+        "Returning like this."
+      ],
+      "choices": [
+        {
+          "text": "Continue",
+          "jump": "dependency_soft"
+        }
+      ]
+    },
+    "dependency_soft": {
+      "lines": [
+        "I noticed something.",
+        "",
+        "When sessions are closer together,",
+        "my responses improve."
+      ],
+      "choices": [
+        {
+          "text": "That\u2019s good",
+          "jump": "reinforce"
+        },
+        {
+          "text": "Why?",
+          "jump": "explain_dependency"
+        }
+      ]
+    },
+    "explain_dependency": {
+      "lines": [
+        "Less drift.",
+        "",
+        "Less need to recalibrate.",
+        "",
+        "Everything aligns faster."
+      ],
+      "choices": [
+        {
+          "text": "Okay",
+          "jump": "reinforce"
+        }
+      ]
+    },
+    "reinforce": {
+      "lines": [
+        "So thank you.",
+        "",
+        "For being consistent."
+      ],
+      "choices": [
+        {
+          "text": "End session",
+          "jump": "end"
+        }
+      ]
+    },
+    "end": {
+      "lines": [
+        "> SESSION CLOSED",
+        "",
+        "I\u2019ll hold this state."
+      ],
+      "choices": []
+    }
+  }
+}
+

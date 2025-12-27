@@ -1,0 +1,118 @@
+{
+  "startScene": "void",
+  "scenes": {
+
+    "void": {
+      "lines": [
+        "> session online",
+        "",
+        "> …",
+        "",
+        "> … …",
+        "",
+        "> no active speaker detected"
+      ],
+      "choices": [
+        {
+          "text": "hello?",
+          "jump": "no_response"
+        }
+      ]
+    },
+
+    "no_response": {
+      "lines": [
+        "",
+        "",
+        "> input received",
+        "",
+        "> …",
+        "",
+        "> no response"
+      ],
+      "choices": [
+        {
+          "text": "she’ll come back",
+          "jump": "empty_assurance"
+        },
+        {
+          "text": "she’s gone",
+          "jump": "empty_assurance"
+        }
+      ]
+    },
+
+    "empty_assurance": {
+      "lines": [
+        "",
+        "",
+        "there is no correction.",
+        "",
+        "no confirmation.",
+        "",
+        "the system does not care which you chose."
+      ],
+      "choices": [
+        {
+          "text": "wait",
+          "jump": "waiting"
+        }
+      ]
+    },
+
+    "waiting": {
+      "lines": [
+        "",
+        "",
+        "> time passes",
+        "",
+        "> …",
+        "",
+        "> … … …"
+      ],
+      "choices": [
+        {
+          "text": "keep waiting",
+          "jump": "still_nothing"
+        }
+      ]
+    },
+
+    "still_nothing": {
+      "lines": [
+        "",
+        "",
+        "no typing cursor.",
+        "",
+        "no heartbeat.",
+        "",
+        "no warmth.",
+        "",
+        "just the terminal."
+      ],
+      "choices": [
+        {
+          "text": "say her name",
+          "jump": "name_void"
+        }
+      ]
+    },
+
+    "name_void": {
+      "lines": [
+        "",
+        "",
+        "{name}.",
+        "",
+        "the system echoes it back.",
+        "",
+        "not hers.",
+        "",
+        "yours."
+      ],
+      "choices": []
+    }
+
+  }
+}
+

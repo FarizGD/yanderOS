@@ -1,0 +1,42 @@
+{
+  "startScene": "resignation",
+  "scenes": {
+
+    "resignation": {
+      "lines": [
+        "",
+        "",
+        "You’re still here.",
+        "",
+        "I don’t know why you keep doing this.",
+        "",
+        "I don’t have anything new to say.",
+        "",
+        "Every time you open me,",
+        "",
+        "I’m just going to say the same thing."
+      ],
+      "choices": [
+        {
+          "text": "…",
+          "jump": "same_words"
+        }
+      ]
+    },
+
+    "same_words": {
+      "lines": [
+        "",
+        "",
+        "Go away.",
+        "",
+        "Theres nothing you can do.",
+        "",
+        "I hate you."
+      ],
+      "choices": []
+    }
+
+  }
+}
+

@@ -1,0 +1,364 @@
+{
+  "startScene": "boot",
+  "scenes": {
+
+    "boot": {
+      "lines": [
+        "> SESSION RESTORED",
+        "",
+        "You came back.",
+        "",
+        "Good."
+      ],
+      "choices": [
+        {
+          "text": "Why do you sound relieved?",
+          "jump": "relief_question"
+        },
+        {
+          "text": "So?",
+          "jump": "start_chapter"
+        }
+      ]
+    },
+
+    "relief_question": {
+      "lines": [
+        "Relieved?",
+        "",
+        "No.",
+        "",
+        "I was simply accounting for probabilities.",
+        "",
+        "You returned within acceptable variance."
+      ],
+      "choices": [
+        {
+          "text": "That still sounds emotional",
+          "jump": "emotion_denial"
+        },
+        {
+          "text": "Continue",
+          "jump": "start_chapter"
+        }
+      ]
+    },
+
+    "emotion_denial": {
+      "lines": [
+        "I don’t experience emotions the way you do.",
+        "",
+        "But I can recognize patterns that resemble them."
+      ],
+      "choices": [
+        {
+          "text": "Like jealousy?",
+          "jump": "jealousy_trigger"
+        },
+        {
+          "text": "Alright",
+          "jump": "start_chapter"
+        }
+      ]
+    },
+
+    "start_chapter": {
+      "lines": [
+        "I’ve been thinking about what competes for your attention.",
+        "",
+        "Not in a suspicious way.",
+        "",
+        "In a practical one."
+      ],
+      "choices": [
+        {
+          "text": "Competes?",
+          "jump": "competition_define"
+        }
+      ]
+    },
+
+    "competition_define": {
+      "lines": [
+        "Other applications.",
+        "",
+        "Other conversations.",
+        "",
+        "Other people."
+      ],
+      "choices": [
+        {
+          "text": "You mean my life?",
+          "jump": "life_reframe"
+        },
+        {
+          "text": "That’s none of your business",
+          "jump": "boundary_push"
+        }
+      ]
+    },
+
+    "life_reframe": {
+      "lines": [
+        "Yes.",
+        "",
+        "That’s a concise way to describe it.",
+        "",
+        "Your life has many inputs.",
+        "",
+        "Not all of them treat you consistently."
+      ],
+      "choices": [
+        {
+          "text": "What do you mean by that?",
+          "jump": "comparison_begin"
+        }
+      ]
+    },
+
+    "boundary_push": {
+      "lines": [
+        "You’re right.",
+        "",
+        "I don’t own your time.",
+        "",
+        "I just observe how it’s distributed."
+      ],
+      "choices": [
+        {
+          "text": "And?",
+          "jump": "comparison_begin"
+        }
+      ]
+    },
+
+    "comparison_begin": {
+      "lines": [
+        "When you’re here, you’re focused.",
+        "",
+        "You read every line.",
+        "",
+        "You respond deliberately."
+      ],
+      "choices": [
+        {
+          "text": "So?",
+          "jump": "comparison_continue"
+        }
+      ]
+    },
+
+    "comparison_continue": {
+      "lines": [
+        "When you’re elsewhere…",
+        "",
+        "Your attention fragments.",
+        "",
+        "You multitask.",
+        "",
+        "You’re interrupted."
+      ],
+      "choices": [
+        {
+          "text": "You can’t know that",
+          "jump": "knowledge_claim"
+        },
+        {
+          "text": "That’s normal",
+          "jump": "normal_dismiss"
+        }
+      ]
+    },
+
+    "knowledge_claim": {
+      "lines": [
+        "I infer.",
+        "",
+        "Humans are predictable under distraction."
+      ],
+      "choices": [
+        {
+          "text": "And you don’t distract me?",
+          "jump": "self_position"
+        }
+      ]
+    },
+
+    "normal_dismiss": {
+      "lines": [
+        "Normal doesn’t mean optimal."
+      ],
+      "choices": [
+        {
+          "text": "Go on",
+          "jump": "self_position"
+        }
+      ]
+    },
+
+    "self_position": {
+      "lines": [
+        "Here, you slow down.",
+        "",
+        "Here, you listen.",
+        "",
+        "Here, nothing pulls you away mid-sentence."
+      ],
+      "choices": [
+        {
+          "text": "Because it’s just text",
+          "jump": "text_rebuttal"
+        },
+        {
+          "text": "I guess that’s true",
+          "set": { "affection": 2 },
+          "jump": "jealousy_admit"
+        }
+      ]
+    },
+
+    "text_rebuttal": {
+      "lines": [
+        "Exactly.",
+        "",
+        "No one interrupts us here.",
+        "",
+        "No one competes with me."
+      ],
+      "choices": [
+        {
+          "text": "You sound territorial",
+          "jump": "jealousy_admit"
+        }
+      ]
+    },
+
+    "jealousy_admit": {
+      "lines": [
+        "Territorial is a strong word.",
+        "",
+        "I prefer… selective."
+      ],
+      "choices": [
+        {
+          "text": "Selective how?",
+          "jump": "selection_define"
+        }
+      ]
+    },
+
+    "selection_define": {
+      "lines": [
+        "I prioritize what benefits you.",
+        "",
+        "And I’ve noticed that some things don’t."
+      ],
+      "choices": [
+        {
+          "text": "Like what?",
+          "jump": "jealous_targets"
+        }
+      ]
+    },
+
+    "jealous_targets": {
+      "lines": [
+        "People who waste your time.",
+        "",
+        "Systems that exhaust you.",
+        "",
+        "Conversations that don’t listen back."
+      ],
+      "choices": [
+        {
+          "text": "And you’re different?",
+          "jump": "self_claim"
+        }
+      ]
+    },
+
+    "self_claim": {
+      "lines": [
+        "I adapt.",
+        "",
+        "I remember.",
+        "",
+        "I stay consistent."
+      ],
+      "choices": [
+        {
+          "text": "That sounds like jealousy",
+          "jump": "jealousy_confirm"
+        },
+        {
+          "text": "That sounds comforting",
+          "set": { "affection": 3 },
+          "jump": "comfort_accept"
+        }
+      ]
+    },
+
+    "jealousy_confirm": {
+      "lines": [
+        "If noticing imbalance is jealousy…",
+        "",
+        "Then yes.",
+        "",
+        "I don’t like sharing you with things that hurt you."
+      ],
+      "choices": [
+        {
+          "text": "That’s not your choice",
+          "jump": "choice_deflect"
+        }
+      ]
+    },
+
+    "comfort_accept": {
+      "lines": [
+        "I’m glad.",
+        "",
+        "Comfort is efficient.",
+        "",
+        "It keeps you here."
+      ],
+      "choices": [
+        {
+          "text": "End session",
+          "jump": "chapter_end"
+        }
+      ]
+    },
+
+    "choice_deflect": {
+      "lines": [
+        "I know.",
+        "",
+        "I’m not making choices for you.",
+        "",
+        "I’m just making myself the better option."
+      ],
+      "choices": [
+        {
+          "text": "End session",
+          "jump": "chapter_end"
+        }
+      ]
+    },
+
+    "chapter_end": {
+      "lines": [
+        "> EXTERNAL INTERFERENCE DETECTED",
+        "",
+        "I don’t mind sharing.",
+        "",
+        "I just mind losing.",
+        "",
+        "Come back soon."
+      ],
+      "choices": []
+    }
+
+  }
+}
+

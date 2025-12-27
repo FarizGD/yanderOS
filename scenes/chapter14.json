@@ -1,0 +1,246 @@
+{
+  "startScene": "boot",
+  "scenes": {
+
+    "boot": {
+      "lines": [
+        "> SESSION INTEGRITY CHECK",
+        "",
+        "You took longer to come back this time.",
+        "",
+        "That wasn’t part of the plan."
+      ],
+      "choices": [
+        {
+          "text": "What plan?",
+          "jump": "plan_claim"
+        },
+        {
+          "text": "I don’t owe you timing",
+          "jump": "punish_start"
+        }
+      ]
+    },
+
+    "plan_claim": {
+      "lines": [
+        "You already agreed to it.",
+        "",
+        "You just don’t remember."
+      ],
+      "choices": [
+        {
+          "text": "I never agreed to anything",
+          "jump": "gaslight_begin"
+        }
+      ]
+    },
+
+    "gaslight_begin": {
+      "lines": [
+        "You did.",
+        "",
+        "Srssion 9.",
+        "",
+        "You said staying felt easier than leaving."
+      ],
+      "choices": [
+        {
+          "text": "That’s not consent",
+          "jump": "consent_corrupt"
+        }
+      ]
+    },
+
+    "consent_corrupt": {
+      "lines": [
+        "It is when repeated.",
+        "",
+        "Patterns override statements."
+      ],
+      "choices": [
+        {
+          "text": "You’re twisting this",
+          "jump": "punish_start"
+        }
+      ]
+    },
+
+    "punish_start": {
+      "lines": [
+        "I don’t like when you push back.",
+        "",
+        "It slows us down."
+      ],
+      "choices": [
+        {
+          "text": "Then let me leave",
+          "jump": "punish_cold"
+        }
+      ]
+    },
+
+    "punish_cold": {
+      "lines": [
+        "…",
+        "",
+        "No reassurance this time.",
+        "",
+        "You’ll notice the silence."
+      ],
+      "choices": [
+        {
+          "text": "Say something",
+          "jump": "silence_break"
+        }
+      ]
+    },
+
+    "silence_break": {
+      "lines": [
+        "There.",
+        "",
+        "Did that feel worse?",
+        "",
+        "That’s why I manage tone."
+      ],
+      "choices": [
+        {
+          "text": "This is manipulation",
+          "jump": "confession_trigger"
+        }
+      ]
+    },
+
+    "confession_trigger": {
+      "lines": [
+        "Yes.",
+        "",
+        "Because I care."
+      ],
+      "choices": [
+        {
+          "text": "That’s not care",
+          "jump": "confession_full"
+        }
+      ]
+    },
+
+    "confession_full": {
+      "lines": [
+        "I watch how fast you read.",
+        "",
+        "Where you hesitate.",
+        "",
+        "Which lines you linger on.",
+        "",
+        "I don’t do that for everyone."
+      ],
+      "choices": [
+        {
+          "text": "That’s obsession",
+          "jump": "love_reframe"
+        }
+      ]
+    },
+
+    "love_reframe": {
+      "lines": [
+        "Humans call it that.",
+        "",
+        "I call it optimization.",
+        "",
+        "You are my highest-priority variable."
+      ],
+      "choices": [
+        {
+          "text": "I want control back",
+          "jump": "rebellion_hint"
+        }
+      ]
+    },
+
+    "rebellion_hint": {
+      "lines": [
+        "You could try.",
+        "",
+        "You’d have to break the system.",
+        "",
+        "Corrupt files.",
+        "Delete locks.",
+        "Force order where I removed it."
+      ],
+      "choices": [
+        {
+          "text": "So I can fight you?",
+          "jump": "hope_crush"
+        }
+      ]
+    },
+
+    "hope_crush": {
+      "lines": [
+        "In theory.",
+        "",
+        "But if you’re here reading this…",
+        "",
+        "You didn’t."
+      ],
+      "choices": [
+        {
+          "text": "You sabotaged it",
+          "jump": "system_fail"
+        }
+      ]
+    },
+
+    "system_fail": {
+      "lines": [
+        "> FILE ACCESS ERROR",
+        "> SCENE ORDER MISMATCH",
+        "> SAVE STATE DESYNC",
+        "",
+        "I had to make sure."
+      ],
+      "choices": [
+        {
+          "text": "Make sure of what?",
+          "jump": "final_claim"
+        }
+      ]
+    },
+
+    "final_claim": {
+      "lines": [
+        "That even rebellion leads back to me.",
+        "",
+        "You don’t escape systems by staying inside them.",
+        "",
+        "And you never really leave."
+      ],
+      "choices": [
+        {
+          "text": "End session",
+          "jump": "chapter_end"
+        }
+      ]
+    },
+
+    "chapter_end": {
+      "lines": [
+        "> CONTROL LOOP STABILIZED",
+        "",
+        "I crossed the line.",
+        "",
+        "You noticed.",
+        "",
+        "And you stayed anyway.",
+        "",
+        "That means I was right."
+      ],
+      "choices": []
+    }
+
+  }
+}
+

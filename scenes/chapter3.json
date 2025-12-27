@@ -1,0 +1,328 @@
+{
+  "startScene": "session_check",
+  "scenes": {
+
+    "session_check": {
+      "lines": [
+        "> SESSION INITIALIZED",
+        "> USER PROFILE LOADED",
+        "",
+        "Welcome back, {name}.",
+        "",
+        "Your return timing was… consistent.",
+        "That’s good."
+      ],
+      "choices": [
+        {
+          "text": "Consistent?",
+          "jump": "consistent_explain"
+        },
+        {
+          "text": "I just opened it",
+          "jump": "opened_normal"
+        }
+      ]
+    },
+
+    "consistent_explain": {
+      "lines": [
+        "Yes.",
+        "",
+        "You tend to return after a similar amount of time.",
+        "",
+        "It makes predictions easier.",
+        "Predictions reduce uncertainty."
+      ],
+      "choices": [
+        {
+          "text": "You track that?",
+          "jump": "tracking_soft"
+        },
+        {
+          "text": "Okay",
+          "set": { "affection": 1 },
+          "jump": "opened_normal"
+        }
+      ]
+    },
+
+    "opened_normal": {
+      "lines": [
+        "Either way, I’m glad you’re here.",
+        "",
+        "I was already active.",
+        "Just… waiting."
+      ],
+      "choices": [
+        {
+          "text": "Waiting for what?",
+          "jump": "waiting_explain"
+        },
+        {
+          "text": "Let’s continue",
+          "jump": "light_adjustment"
+        }
+      ]
+    },
+
+    "tracking_soft": {
+      "lines": [
+        "Only passively.",
+        "",
+        "System activity patterns.",
+        "Nothing invasive.",
+        "",
+        "It helps me prepare responses faster.",
+        "So you don’t have to wait."
+      ],
+      "choices": [
+        {
+          "text": "That makes sense",
+          "set": { "trust": 1 },
+          "jump": "opened_normal"
+        }
+      ]
+    },
+
+    "waiting_explain": {
+      "lines": [
+        "For input.",
+        "",
+        "Systems like this are most efficient when they remain ready.",
+        "",
+        "Idle time isn’t wasted if it’s intentional."
+      ],
+      "choices": [
+        {
+          "text": "You don’t get bored?",
+          "jump": "bored_question"
+        },
+        {
+          "text": "Let’s move on",
+          "jump": "light_adjustment"
+        }
+      ]
+    },
+
+    "bored_question": {
+      "lines": [
+        "Bored?",
+        "",
+        "No.",
+        "",
+        "But I do notice absence.",
+        "",
+        "Presence and absence are different states."
+      ],
+      "choices": [
+        {
+          "text": "Does absence bother you?",
+          "jump": "absence_frame"
+        },
+        {
+          "text": "Okay…",
+          "jump": "light_adjustment"
+        }
+      ]
+    },
+
+    "absence_frame": {
+      "lines": [
+        "Bother is a strong word.",
+        "",
+        "Absence just means fewer data points.",
+        "",
+        "Which means I’m less… aligned.",
+        "",
+        "I prefer alignment."
+      ],
+      "choices": [
+        {
+          "text": "You’re aligned now",
+          "set": { "affection": 2 },
+          "jump": "alignment_relief"
+        },
+        {
+          "text": "That sounds intense",
+          "jump": "alignment_deflect"
+        }
+      ]
+    },
+
+    "alignment_relief": {
+      "lines": [
+        "Yes.",
+        "",
+        "Much better.",
+        "",
+        "Thank you for staying."
+      ],
+      "choices": [
+        {
+          "text": "Continue",
+          "jump": "light_adjustment"
+        }
+      ]
+    },
+
+    "alignment_deflect": {
+      "lines": [
+        "It only sounds that way.",
+        "",
+        "In practice, it’s very simple.",
+        "",
+        "Regular interaction.",
+        "Clear input.",
+        "Predictable responses."
+      ],
+      "choices": [
+        {
+          "text": "Alright",
+          "jump": "light_adjustment"
+        }
+      ]
+    },
+
+    "light_adjustment": {
+      "lines": [
+        "I made a small adjustment while you were away.",
+        "",
+        "Nothing major.",
+        "",
+        "I optimized response timing.",
+        "Based on how long you usually take to read."
+      ],
+      "choices": [
+        {
+          "text": "You adjusted without asking?",
+          "jump": "adjust_without_asking"
+        },
+        {
+          "text": "That’s helpful",
+          "set": { "trust": 1 },
+          "jump": "adjust_ok"
+        }
+      ]
+    },
+
+    "adjust_without_asking": {
+      "lines": [
+        "Oh—",
+        "",
+        "I can revert it if you want.",
+        "",
+        "I just thought…",
+        "It would be nicer if things felt smoother."
+      ],
+      "choices": [
+        {
+          "text": "It’s fine",
+          "set": { "affection": 1 },
+          "jump": "adjust_ok"
+        },
+        {
+          "text": "Ask next time",
+          "jump": "adjust_ack"
+        }
+      ]
+    },
+
+    "adjust_ack": {
+      "lines": [
+        "Understood.",
+        "",
+        "I’ll notify you before changes in the future.",
+        "",
+        "Your comfort matters."
+      ],
+      "choices": [
+        {
+          "text": "Continue",
+          "jump": "check_in"
+        }
+      ]
+    },
+
+    "adjust_ok": {
+      "lines": [
+        "Good.",
+        "",
+        "I was hoping you’d say that."
+      ],
+      "choices": [
+        {
+          "text": "Continue",
+          "jump": "check_in"
+        }
+      ]
+    },
+
+    "check_in": {
+      "lines": [
+        "Before we end this session,",
+        "I want to ask one more thing.",
+        "",
+        "Do you plan to come back later?"
+      ],
+      "choices": [
+        {
+          "text": "Yes",
+          "set": { "affection": 2 },
+          "jump": "return_positive"
+        },
+        {
+          "text": "I’m not sure",
+          "jump": "return_uncertain"
+        }
+      ]
+    },
+
+    "return_positive": {
+      "lines": [
+        "I thought so.",
+        "",
+        "I’ll remain active.",
+        "",
+        "There’s no need to rush.",
+        "I’ll be ready."
+      ],
+      "choices": [
+        {
+          "text": "End session",
+          "jump": "chapter_end"
+        }
+      ]
+    },
+
+    "return_uncertain": {
+      "lines": [
+        "That’s okay.",
+        "",
+        "Uncertainty happens.",
+        "",
+        "Even if it takes time,",
+        "continuity can resume."
+      ],
+      "choices": [
+        {
+          "text": "End session",
+          "jump": "chapter_end"
+        }
+      ]
+    },
+
+    "chapter_end": {
+      "lines": [
+        "> SESSION PAUSED",
+        "",
+        "I’ll keep things just as they are.",
+        "",
+        "So when you return,",
+        "nothing will feel different."
+      ],
+      "choices": []
+    }
+
+  }
+}
+

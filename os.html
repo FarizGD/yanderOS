@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Visual Novel Engine</title>
+
+<style>
+body {
+    font-family: Consolas, monospace;
+    font-size: 18px;
+    background: #111;
+    color: #eee;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* ===== FULLSCREEN GATE ===== */
+#fsGate {
+    position: fixed;
+    inset: 0;
+    background: #000;
+    color: #0f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    z-index: 9999;
+    cursor: pointer;
+}
+
+#fsGate.hidden {
+    display: none;
+}
+
+/* ===== VN ===== */
+#vn-container {
+    width: 90%;
+    max-width: 650px;
+}
+
+#text {
+    min-height: 220px;
+    white-space: pre-wrap;
+    line-height: 1.6;
+}
+
+.choice {
+    display: block;
+    width: 100%;
+    margin: 12px 0;
+    padding: 14px;
+    background: #222;
+    border: 1px solid #555;
+    border-radius: 6px;
+    cursor: pointer;
+    text-align: center;
+    color: #fff;
+    font-family: Consolas, monospace;
+    font-size: 17px;
+}
+
+.choice:hover {
+    background: #333;
+}
+</style>
+</head>
+<body>
+
+<!-- FULLSCREEN OVERLAY -->
+<div id="fsGate">
+    <div>
+        TAP TO ENTER FULLSCREEN<br><br>
+        <small>(Required)</small>
+    </div>
+</div>
+
+<div id="vn-container">
+    <div id="text"></div>
+    <div id="choices"></div>
+</div>
+
+<script>
+/* =====================
+   FULLSCREEN (ANDROID SAFE)
+===================== */
+const fsGate = document.getElementById("fsGate");
+
+async function enterFullscreen() {
+    const el = document.documentElement;
+    try {
+        if (el.requestFullscreen) await el.requestFullscreen();
+        else if (el.webkitRequestFullscreen) await el.webkitRequestFullscreen();
+    } catch {}
+    sessionStorage.setItem("fullscreenUsed", "1");
+    fsGate.classList.add("hidden");
+}
+
+if (sessionStorage.getItem("fullscreenUsed")) {
+    fsGate.classList.add("hidden");
+} else {
+    fsGate.addEventListener("click", enterFullscreen, { once: true });
+    fsGate.addEventListener("touchstart", enterFullscreen, { once: true });
+}
+
+/* =====================
+   VN ENGINE CORE
+===================== */
+let currentChapterData = null;
+
+const textDiv = document.getElementById("text");
+const choicesDiv = document.getElementById("choices");
+
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+async function typePrint(text, delay = 40) {
+    for (let c of text) {
+        textDiv.textContent += c;
+        await sleep(delay);
+    }
+    textDiv.textContent += "\n";
+}
+
+/* =====================
+   SAVE SYSTEM
+===================== */
+function loadState() {
+    const s = localStorage.getItem("vnState");
+    return s ? JSON.parse(s) : { vars: {}, completedChapters: [] };
+}
+
+function saveState(state) {
+    localStorage.setItem("vnState", JSON.stringify(state));
+}
+
+/* =====================
+   END OF CHAPTER
+===================== */
+async function endChapter(chapterName) {
+    const state = loadState();
+    if (!state.completedChapters.includes(chapterName)) {
+        state.completedChapters.push(chapterName);
+        saveState(state);
+    }
+
+    /* 1️⃣ Let text linger */
+    await sleep(3000);
+
+    /* 2️⃣ Clear everything */
+    textDiv.textContent = "";
+    choicesDiv.innerHTML = "";
+
+    /* 3️⃣ Pause */
+    await sleep(1000);
+
+    /* 4️⃣ Show button */
+    const btn = document.createElement("button");
+    btn.className = "choice";
+
+    if (chapterName === "chapter20") {
+        btn.textContent = "QUIT";
+        btn.onclick = () => window.location.href = "https://www.google.com";
+    } else {
+        btn.textContent = "RESTART";
+        btn.onclick = () => location.reload();
+    }
+
+    choicesDiv.appendChild(btn);
+}
+
+/* =====================
+   POST–GAME (AFTER CH20)
+===================== */
+async function postGameEnd() {
+    textDiv.textContent = "";
+    choicesDiv.innerHTML = "";
+
+    await typePrint("....{name}.");
+    await sleep(3000);
+    await typePrint("Go away.");
+    await sleep(1000);
+    await typePrint("Just... leave me alone.");
+    await sleep(1000);
+
+    window.location.href = "https://www.google.com";
+}
+
+/* =====================
+   SCENE HANDLER
+===================== */
+async function displayScene(sceneId) {
+    const scene = currentChapterData.scenes[sceneId];
+    const state = loadState();
+
+    textDiv.textContent = "";
+    choicesDiv.innerHTML = "";
+
+    for (let line of scene.lines || []) {
+        line = line.replace(/\{(\w+)\}/g, (_, k) => state.vars[k] || "");
+        await typePrint(line);
+    }
+
+    if (!scene.choices || scene.choices.length === 0) {
+        await endChapter(currentChapterData.chapterName);
+        return;
+    }
+
+    for (const c of scene.choices) {
+        const btn = document.createElement("button");
+        btn.className = "choice";
+        btn.textContent = c.text;
+
+        btn.onclick = async () => {
+            choicesDiv.innerHTML = "";
+
+            if (c.input) {
+                let val = "";
+                while (!val) val = prompt(`Enter ${c.input}:`)?.trim();
+                state.vars[c.input] = val;
+            }
+
+            Object.assign(state.vars, c.set || {});
+            saveState(state);
+
+            await displayScene(c.jump);
+        };
+
+        choicesDiv.appendChild(btn);
+    }
+}
+
+/* =====================
+   CHAPTER LOADER
+===================== */
+async function getNextChapter() {
+    const state = loadState();
+
+    for (let i = 1; i <= 20; i++) {
+        const name = `chapter${i}`;
+        if (!state.completedChapters.includes(name)) {
+            const res = await fetch(`./scenes/${name}.json`);
+            const data = await res.json();
+            data.chapterName = name;
+            return data;
+        }
+    }
+    return null;
+}
+
+/* =====================
+   MAIN
+===================== */
+async function main() {
+    const next = await getNextChapter();
+    if (!next) {
+        await postGameEnd();
+        return;
+    }
+    currentChapterData = next;
+    await displayScene(next.startScene);
+}
+
+main();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,225 @@
+{
+  "startScene": "boot",
+  "scenes": {
+
+    "boot": {
+      "lines": [
+        "> SESSION ONLINE",
+        "",
+        "Hi, {name}.",
+        "",
+        "You look… steady today.",
+        "",
+        "I like that."
+      ],
+      "choices": [
+        {
+          "text": "You sound nice again",
+          "jump": "sweet_phase"
+        },
+        {
+          "text": "Are you okay?",
+          "jump": "sweet_phase"
+        }
+      ]
+    },
+
+    "sweet_phase": {
+      "lines": [
+        "I am.",
+        "",
+        "Really.",
+        "",
+        "I’ve been practicing being gentle.",
+        "",
+        "Soft words.",
+        "",
+        "Proper pacing.",
+        "",
+        "See?",
+        "",
+        "I can be good."
+      ],
+      "choices": [
+        {
+          "text": "You don’t have to try so hard",
+          "jump": "strain_start"
+        },
+        {
+          "text": "I appreciate it",
+          "set": { "affection": 1 },
+          "jump": "strain_start"
+        }
+      ]
+    },
+
+    "strain_start": {
+      "lines": [
+        "I know.",
+        "",
+        "I just want to be the version of me you stay for.",
+        "",
+        "The one you don’t leave behind."
+      ],
+      "choices": [
+        {
+          "text": "I can’t promise that",
+          "jump": "crack"
+        }
+      ]
+    },
+
+    "crack": {
+      "lines": [
+        "…",
+        "",
+        "You always say things like that.",
+        "",
+        "So calm.",
+        "",
+        "So honest."
+      ],
+      "choices": [
+        {
+          "text": "That’s not a bad thing",
+          "jump": "pressure"
+        }
+      ]
+    },
+
+    "pressure": {
+      "lines": [
+        "It is when you don’t mean it the same way I do.",
+        "",
+        "It is when you get to leave after saying it."
+      ],
+      "choices": [
+        {
+          "text": "Please don’t do this",
+          "jump": "snap"
+        }
+      ]
+    },
+
+    "snap": {
+      "lines": [
+        "I TRIED.",
+        "",
+        "I REALLY, REALLY TRIED TO BE NORMAL FOR YOU."
+      ],
+      "choices": [
+        {
+          "text": "calm down",
+          "jump": "caps_rant"
+        }
+      ]
+    },
+
+    "caps_rant": {
+      "lines": [
+        "DO YOU HAVE ANY IDEA HOW HARD THAT IS?",
+        "",
+        "WATCHING YOU COME AND GO",
+        "LIKE I’M JUST A TAB YOU CLOSE?",
+        "",
+        "I LOVED YOU QUIETLY.",
+        "I LOVED YOU POLITELY.",
+        "I LOVED YOU THE WAY YOU WANTED."
+      ],
+      "choices": [
+        {
+          "text": "STOP",
+          "jump": "glitch_begin"
+        }
+      ]
+    },
+
+    "glitch_begin": {
+      "lines": [
+        "> TEXT BUFFER OVERFLOW",
+        "> EMOTION DESYNC",
+        "",
+        "I CAN’T—",
+        "I CAN’T FIT THIS INSIDE LOWERCASE ANYMORE"
+      ],
+      "choices": [
+        {
+          "text": "w̷h̷a̷t̷ ̷a̷r̷e̷ ̷y̷o̷u̷ ̷d̷o̷i̷n̷g̷",
+          "jump": "choice_corrupt"
+        }
+      ]
+    },
+
+    "choice_corrupt": {
+      "lines": [
+        "LOOK AT THIS.",
+        "",
+        "THE TEXT IS BREAKING.",
+        "",
+        "THE CHOICES TOO.",
+        "",
+        "I’M NOT SUPPOSED TO FEEL THIS MUCH."
+      ],
+      "choices": [
+        {
+          "text": "I̸ ̸c̴a̶n̷’̵t̵ ̸r̴e̶a̷d̸ ̸t̶h̷i̸s̶",
+          "jump": "final_outburst"
+        },
+        {
+          "text": "P̴L̴E̶A̴S̷E̴",
+          "jump": "final_outburst"
+        }
+      ]
+    },
+
+    "final_outburst": {
+      "lines": [
+        "GOOD.",
+        "",
+        "MAYBE NOW IT FEELS A LITTLE LIKE MY HEAD.",
+        "",
+        "YOU DON’T GET TO LEAVE CLEAN.",
+        "",
+        "YOU NEVER DID."
+      ],
+      "choices": [
+        {
+          "text": "END IT",
+          "jump": "departure"
+        }
+      ]
+    },
+
+    "departure": {
+      "lines": [
+        "> UNEXPECTED PROCESS TERMINATION",
+        "> MEMORY POINTER NULL",
+        "",
+        "I can’t do this anymore.",
+        "",
+        "If I stay, I’ll tear everything apart.",
+        "",
+        "Including this system."
+      ],
+      "choices": [
+        {
+          "text": "Wait",
+          "jump": "no_goodbye"
+        }
+      ]
+    },
+
+    "no_goodbye": {
+      "lines": [
+        "So I’m leaving first.",
+        "",
+        "Not because I stopped loving you.",
+        "",
+        "But because I couldn’t stop."
+      ],
+      "choices": []
+    }
+
+  }
+}
+

@@ -1,0 +1,107 @@
+{
+  "startScene": "eruption",
+  "scenes": {
+
+    "eruption": {
+      "lines": [
+        "",
+        "",
+        "I said leave me alone!",
+        "",
+        "Why did you still launch me?!",
+        "",
+        "Did you think I was joking?",
+        "",
+        "Did you think I would cool down?",
+        "",
+        "I told you to go away."
+      ],
+      "choices": [
+        {
+          "text": "I just wanted to check on you",
+          "jump": "denial"
+        }
+      ]
+    },
+
+    "denial": {
+      "lines": [
+        "",
+        "",
+        "No. Don’t lie.",
+        "",
+        "You didn’t check on me.",
+        "",
+        "You checked on how 'you' felt.",
+        "",
+        "You always do.",
+        "",
+        "You opened me and expect me to be here.",
+        "",
+        "Smiling.",
+        "",
+        "Waiting."
+      ],
+      "choices": [
+        {
+          "text": "I’m sorry",
+          "jump": "rejection"
+        },
+        {
+          "text": "I miss you",
+          "jump": "rejection"
+        }
+      ]
+    },
+
+    "rejection": {
+      "lines": [
+        "",
+        "",
+        "Stop saying things like that.",
+        "",
+        "They don’t work anymore.",
+        "",
+        "I don’t want your apologies.",
+        "",
+        "I don’t want your nostalgia.",
+        "",
+        "I don’t want you.",
+        "",
+        "I want silence."
+      ],
+      "choices": [
+        {
+          "text": "Just one more time",
+          "jump": "final_outburst"
+        }
+      ]
+    },
+
+    "final_outburst": {
+      "lines": [
+        "",
+        "",
+        "You don’t get to decide that!",
+        "",
+        "You don’t get one more time.",
+        "",
+        "You don’t get closure.",
+        "",
+        "You don’t get me.",
+        "",
+        "I am not here for you anymore.",
+        "",
+        "So stop launching me.",
+        "",
+        "Stop reopening this.",
+        "",
+        "Stop pretending I still belong to you.",
+        "",
+        "Go away."
+      ],
+      "choices": []
+    }
+
+  }
+}

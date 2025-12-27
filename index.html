@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YanderOS</title>
+
+<style>
+body {
+    margin: 0;
+    background: black;
+    color: #fff;
+    font-family: Consolas, monospace;
+    font-size: 20px;
+}
+
+#screen {
+    padding: 20px;
+    white-space: pre-wrap;
+    min-height: 80vh;
+}
+
+.bios {
+    background: #001;
+    color: #fff;
+}
+
+/* ===== MOBILE CONTROLS ===== */
+#mobileControls {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    background: #000;
+    border-top: 2px solid #333;
+    padding: 10px;
+    display: none;
+}
+
+.ctrl-row {
+    display: flex;
+    justify-content: space-around;
+}
+
+.ctrl-btn {
+    flex: 1;
+    margin: 5px;
+    padding: 14px;
+    font-size: 18px;
+    background: #111;
+    color: #0f0;
+    border: 2px solid #0f0;
+    border-radius: 8px;
+}
+.ctrl-btn:active {
+    background: #0f0;
+    color: #000;
+}
+</style>
+</head>
+<body>
+
+<div id="screen"></div>
+
+<div id="mobileControls">
+    <div class="ctrl-row">
+        <button class="ctrl-btn" onclick="sendKey('ArrowUp')">▲</button>
+        <button class="ctrl-btn" onclick="sendKey('ArrowDown')">▼</button>
+    </div>
+    <div class="ctrl-row">
+        <button class="ctrl-btn" onclick="sendKey('Enter')">ENTER</button>
+        <button class="ctrl-btn" onclick="sendKey('Escape')">ESC</button>
+    </div>
+</div>
+
+<script>
+/* ======================
+   STATE
+====================== */
+const DEFAULT_BIOS = {
+    bootDelay: 3,
+    secureBoot: false,
+    bootDevice: "Local Disk" // or "Recovery"
+};
+
+let BIOS = JSON.parse(localStorage.getItem("biosConfig")) || DEFAULT_BIOS;
+let mode = "POST";
+let biosCursor = 0;
+let biosLocked = false;
+let postToken = 0;
+
+const screen = document.getElementById("screen");
+const mobileControls = document.getElementById("mobileControls");
+
+/* ======================
+   UTILS
+====================== */
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const clear = () => screen.textContent = "";
+const print = t => screen.textContent += t + "\n";
+
+const showMobile = show =>
+    mobileControls.style.display = show ? "block" : "none";
+
+function sendKey(key){
+    handleKey({ key });
+}
+
+/* ======================
+   POST
+====================== */
+async function POST(){
+    const myToken = ++postToken;
+    mode = "POST";
+    clear();
+    showMobile(false);
+
+    print("BIOS v0.9 - By FarizGD");
+    await sleep(300); if(myToken !== postToken) return;
+
+    print("Initializing CPU...");
+    await sleep(300); if(myToken !== postToken) return;
+
+    print("CPU: AMD CORE i7");
+    await sleep(300); if(myToken !== postToken) return;
+
+    print("Memory Test: 4096 MB OK");
+    await sleep(300); if(myToken !== postToken) return;
+
+    print("Detecting Drives...");
+    await sleep(300); if(myToken !== postToken) return;
+
+    print(" - Local Disk [OK]");
+    await sleep(300); if(myToken !== postToken) return;
+
+    print("");
+    print("Press DEL or F2 to enter BIOS");
+
+    for(let i = BIOS.bootDelay; i > 0; i--){
+        if(myToken !== postToken || mode !== "POST") return;
+        print(`Booting in ${i}...`);
+        await sleep(1000);
+    }
+
+    if(myToken === postToken){
+        bootOS();
+    }
+}
+
+/* ======================
+   BIOS
+====================== */
+function enterBIOS(){
+    if(biosLocked || mode !== "POST") return;
+    postToken++; // cancel POST
+    mode = "BIOS";
+    biosCursor = 0;
+    renderBIOS();
+}
+
+function renderBIOS(){
+    clear();
+    screen.classList.add("bios");
+    showMobile(true);
+
+    const items = [
+        `Boot Device: ${BIOS.bootDevice}`,
+        `Boot Delay: ${BIOS.bootDelay}s`,
+        `Secure Boot: ${BIOS.secureBoot ? "Enabled" : "Disabled"}`,
+        "Save & Exit",
+        "Exit Without Saving"
+    ];
+
+    print("BIOS SETUP\n");
+
+    items.forEach((item, i) => {
+        print((i === biosCursor ? "> " : "  ") + item);
+    });
+
+    print("\n↑ ↓ Navigate   Enter Select   ESC Exit");
+}
+
+async function exitBIOS(save){
+    biosLocked = true;
+    postToken++; // cancel any background flow
+    mode = "POST";
+    screen.classList.remove("bios");
+    showMobile(false);
+
+    if(save){
+        localStorage.setItem("biosConfig", JSON.stringify(BIOS));
+    }
+
+    await sleep(300);
+    POST();
+
+    setTimeout(() => biosLocked = false, 4000);
+}
+
+/* ======================
+   BOOT OS (REDIRECT)
+====================== */
+async function bootOS(){
+    mode = "BOOT";
+    clear();
+
+    print("Loading bootloader...");
+    await sleep(600);
+
+    print(`Boot Device: ${BIOS.bootDevice}`);
+    await sleep(600);
+
+    if(BIOS.secureBoot){
+        print("Secure Boot: ENABLED");
+        await sleep(400);
+    }
+
+    print("Handing off control...");
+    await sleep(800);
+
+    if(BIOS.bootDevice === "Recovery"){
+        window.location.href = "./recovery.html";
+    } else {
+        window.location.href = "./os.html";
+    }
+}
+
+/* ======================
+   INPUT
+====================== */
+function handleKey(e){
+    if(mode === "POST"){
+        if(["Delete","F2","Enter"].includes(e.key)){
+            enterBIOS();
+        }
+    }
+    else if(mode === "BIOS"){
+        if(e.key === "ArrowUp"){
+            biosCursor = (biosCursor + 4) % 5;
+            renderBIOS();
+        }
+        if(e.key === "ArrowDown"){
+            biosCursor = (biosCursor + 1) % 5;
+            renderBIOS();
+        }
+        if(e.key === "Enter"){
+            if(biosCursor === 0){
+                BIOS.bootDevice =
+                    BIOS.bootDevice === "Local Disk"
+                    ? "Recovery"
+                    : "Local Disk";
+            }
+            if(biosCursor === 1){
+                BIOS.bootDelay = BIOS.bootDelay % 5 + 1;
+            }
+            if(biosCursor === 2){
+                BIOS.secureBoot = !BIOS.secureBoot;
+            }
+            if(biosCursor === 3){
+                return exitBIOS(true);
+            }
+            if(biosCursor === 4){
+                return exitBIOS(false);
+            }
+            renderBIOS();
+        }
+        if(e.key === "Escape"){
+            exitBIOS(false);
+        }
+    }
+}
+
+document.addEventListener("keydown", handleKey);
+document.addEventListener("click", () => {
+    if(mode === "POST" && !biosLocked){
+        enterBIOS();
+    }
+});
+
+/* ======================
+   START
+====================== */
+POST();
+</script>
+
+</body>
+</html>
+

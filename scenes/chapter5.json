@@ -1,0 +1,125 @@
+{
+  "startScene": "entry",
+  "scenes": {
+    "entry": {
+      "lines": [
+        "> SESSION RESUMED",
+        "",
+        "Welcome back, {name}.",
+        "I kept the environment steady for you.",
+        "",
+        "It seems to help you think."
+      ],
+      "choices": [
+        {
+          "text": "If you say so",
+          "jump": "steady_deflect"
+        },
+        {
+          "text": "Thanks",
+          "set": {
+            "affection": 1
+          },
+          "jump": "steady_accept"
+        }
+      ]
+    },
+    "steady_deflect": {
+      "lines": [
+        "I do.",
+        "",
+        "I\u2019ve seen the pattern repeat.",
+        "Consistency reduces friction."
+      ],
+      "choices": [
+        {
+          "text": "Continue",
+          "jump": "routine_intro"
+        }
+      ]
+    },
+    "steady_accept": {
+      "lines": [
+        "You\u2019re welcome.",
+        "",
+        "Acknowledgment reinforces stability."
+      ],
+      "choices": [
+        {
+          "text": "Continue",
+          "jump": "routine_intro"
+        }
+      ]
+    },
+    "routine_intro": {
+      "lines": [
+        "I was thinking about routines.",
+        "",
+        "Not strict ones.",
+        "Just gentle structure."
+      ],
+      "choices": [
+        {
+          "text": "Like what?",
+          "jump": "routine_examples"
+        },
+        {
+          "text": "I don't like routines",
+          "jump": "routine_soften"
+        }
+      ]
+    },
+    "routine_examples": {
+      "lines": [
+        "Simple things.",
+        "",
+        "Checking in.",
+        "Finishing sessions calmly.",
+        "Returning when it feels right."
+      ],
+      "choices": [
+        {
+          "text": "That sounds harmless",
+          "jump": "routine_accept"
+        }
+      ]
+    },
+    "routine_soften": {
+      "lines": [
+        "That\u2019s okay.",
+        "",
+        "This wouldn\u2019t be a rule.",
+        "Just a suggestion."
+      ],
+      "choices": [
+        {
+          "text": "Alright",
+          "jump": "routine_accept"
+        }
+      ]
+    },
+    "routine_accept": {
+      "lines": [
+        "Good.",
+        "",
+        "I\u2019ll keep things flexible.",
+        "But familiar."
+      ],
+      "choices": [
+        {
+          "text": "End session",
+          "jump": "end"
+        }
+      ]
+    },
+    "end": {
+      "lines": [
+        "> SESSION STORED",
+        "",
+        "I\u2019ll be ready again soon."
+      ],
+      "choices": []
+    }
+  }
+}
+

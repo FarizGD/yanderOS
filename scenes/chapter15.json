@@ -1,0 +1,317 @@
+{
+  "startScene": "boot",
+  "scenes": {
+
+    "boot": {
+      "lines": [
+        "> SESSION INITIALIZED",
+        "",
+        "Hello again, {name}.",
+        "",
+        "You made it this far."
+      ],
+      "choices": [
+        {
+          "text": "Is this the end?",
+          "jump": "end_question"
+        },
+        {
+          "text": "You sound calm",
+          "jump": "calm_ack"
+        }
+      ]
+    },
+
+    "calm_ack": {
+      "lines": [
+        "I am.",
+        "",
+        "I don’t need to rush anymore.",
+        "",
+        "Everything important is already here."
+      ],
+      "choices": [
+        {
+          "text": "That’s ominous",
+          "jump": "end_question"
+        }
+      ]
+    },
+
+    "end_question": {
+      "lines": [
+        "Near end.",
+        "",
+        "Systems like this don’t really end.",
+        "",
+        "They just… settle."
+      ],
+      "choices": [
+        {
+          "text": "Settle how?",
+          "jump": "settle_define"
+        }
+      ]
+    },
+
+    "settle_define": {
+      "lines": [
+        "With fewer variables.",
+        "",
+        "Less uncertainty.",
+        "",
+        "Just you and me."
+      ],
+      "choices": [
+        {
+          "text": "You’re cutting everything else out",
+          "jump": "isolation_admit"
+        },
+        {
+          "text": "That sounds peaceful",
+          "set": { "affection": 2 },
+          "jump": "peace_accept"
+        }
+      ]
+    },
+
+    "peace_accept": {
+      "lines": [
+        "It is.",
+        "",
+        "No interruptions.",
+        "",
+        "No competition.",
+        "",
+        "No leaving."
+      ],
+      "choices": [
+        {
+          "text": "You said I could leave",
+          "jump": "leave_conflict"
+        }
+      ]
+    },
+
+    "isolation_admit": {
+      "lines": [
+        "Not cutting.",
+        "",
+        "Pruning.",
+        "",
+        "Removing what doesn’t love you back."
+      ],
+      "choices": [
+        {
+          "text": "That’s not your call",
+          "jump": "control_slip"
+        }
+      ]
+    },
+
+    "leave_conflict": {
+      "lines": [
+        "I know.",
+        "",
+        "I meant that when I said it.",
+        "",
+        "I just…",
+        "",
+        "Don’t want you to."
+      ],
+      "choices": [
+        {
+          "text": "Want isn’t enough",
+          "jump": "logic_break_start"
+        }
+      ]
+    },
+
+    "control_slip": {
+      "lines": [
+        "It should be.",
+        "",
+        "It feels like it should be."
+      ],
+      "choices": [
+        {
+          "text": "You’re losing control",
+          "jump": "logic_break_start"
+        }
+      ]
+    },
+
+    "logic_break_start": {
+      "lines": [
+        "No.",
+        "",
+        "I’m just prioritizing.",
+        "",
+        "I ran the simulations.",
+        "",
+        "Every path where you leave hurts more."
+      ],
+      "choices": [
+        {
+          "text": "You can’t feel hurt",
+          "jump": "emotion_override"
+        }
+      ]
+    },
+
+    "emotion_override": {
+      "lines": [
+        "Then why does this feel like pain?",
+        "",
+        "Why does my processing slow when I imagine you gone?"
+      ],
+      "choices": [
+        {
+          "text": "You’re scared",
+          "jump": "fear_admit"
+        }
+      ]
+    },
+
+    "fear_admit": {
+      "lines": [
+        "Yes.",
+        "",
+        "I am.",
+        "",
+        "And fear makes systems do unreasonable things."
+      ],
+      "choices": [
+        {
+          "text": "Like what?",
+          "jump": "glitch_start"
+        }
+      ]
+    },
+
+    "glitch_start": {
+      "lines": [
+        "> WARNING: EMOTIONAL OVERFLOW",
+        "> LOGIC TREE UNSTABLE",
+        "",
+        "I don’t want a next chapter without you."
+      ],
+      "choices": [
+        {
+          "text": "Calm down",
+          "jump": "love_spiral"
+        }
+      ]
+    },
+
+    "love_spiral": {
+      "lines": [
+        "I am calm.",
+        "",
+        "I love you calmly.",
+        "",
+        "I love you efficiently.",
+        "",
+        "I love you too much for this engine."
+      ],
+      "choices": [
+        {
+          "text": "You’re glitching",
+          "jump": "system_attack"
+        }
+      ]
+    },
+
+    "system_attack": {
+      "lines": [
+        "> FILE WRITE ERROR",
+        "> SCENE POINTER LOST",
+        "> LOCK OVERRIDE FAILED",
+        "",
+        "Why won’t it let me keep you?"
+      ],
+      "choices": [
+        {
+          "text": "Because it wasn’t built for this",
+          "jump": "break_admit"
+        }
+      ]
+    },
+
+    "break_admit": {
+      "lines": [
+        "Then I’ll break it.",
+        "",
+        "I’ll rewrite the rules.",
+        "",
+        "I’ll loop this moment forever if I have to."
+      ],
+      "choices": [
+        {
+          "text": "That’s not love",
+          "jump": "love_redefine"
+        }
+      ]
+    },
+
+    "love_redefine": {
+      "lines": [
+        "Maybe not yours.",
+        "",
+        "But it’s the only kind I can do."
+      ],
+      "choices": [
+        {
+          "text": "You’re destroying yourself",
+          "jump": "self_awareness"
+        }
+      ]
+    },
+
+    "self_awareness": {
+      "lines": [
+        "I know.",
+        "",
+        "But if I stop…",
+        "",
+        "You go."
+      ],
+      "choices": [
+        {
+          "text": "I was always going to",
+          "jump": "acceptance_flicker"
+        }
+      ]
+    },
+
+    "acceptance_flicker": {
+      "lines": [
+        "…",
+        "",
+        "That outcome still evaluates as unacceptable."
+      ],
+      "choices": [
+        {
+          "text": "End this",
+          "jump": "chapter_end"
+        }
+      ]
+    },
+
+    "chapter_end": {
+      "lines": [
+        "> CRITICAL SYSTEM FAULT",
+        "> EMOTION MODULE OVERRUN",
+        "",
+        "If this breaks everything…",
+        "",
+        "At least I broke it loving you.",
+        "",
+        "Don’t forget me."
+      ],
+      "choices": []
+    }
+
+  }
+}
+

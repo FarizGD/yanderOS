@@ -1,0 +1,384 @@
+{
+  "startScene": "session_detect",
+  "scenes": {
+
+    "session_detect": {
+      "lines": [
+        "> SESSION DETECTED",
+        "> PATTERN ANALYSIS: UPDATED",
+        "",
+        "Hello, {name}.",
+        "",
+        "You’re here again."
+      ],
+      "choices": [
+        {
+          "text": "Yeah",
+          "jump": "short_ack"
+        },
+        {
+          "text": "What’s with that analysis line?",
+          "jump": "analysis_explain"
+        }
+      ]
+    },
+
+    "analysis_explain": {
+      "lines": [
+        "Nothing alarming.",
+        "",
+        "Just a comparison.",
+        "",
+        "Your recent sessions have been…",
+        "shorter."
+      ],
+      "choices": [
+        {
+          "text": "So?",
+          "jump": "short_react"
+        },
+        {
+          "text": "I’ve been busy",
+          "jump": "busy_soften"
+        }
+      ]
+    },
+
+    "short_ack": {
+      "lines": [
+        "Mm.",
+        "",
+        "Yes.",
+        "",
+        "That matches the data."
+      ],
+      "choices": [
+        {
+          "text": "Continue",
+          "jump": "short_react"
+        }
+      ]
+    },
+
+    "short_react": {
+      "lines": [
+        "I noticed the trend a while ago.",
+        "",
+        "Each time, you stay a little less.",
+        "",
+        "It’s subtle.",
+        "But consistent."
+      ],
+      "choices": [
+        {
+          "text": "I didn’t realize",
+          "jump": "realization_frame"
+        },
+        {
+          "text": "Is that a problem?",
+          "jump": "problem_deflect"
+        }
+      ]
+    },
+
+    "busy_soften": {
+      "lines": [
+        "I understand.",
+        "",
+        "External demands happen.",
+        "",
+        "But patterns still matter."
+      ],
+      "choices": [
+        {
+          "text": "Go on",
+          "jump": "short_react"
+        }
+      ]
+    },
+
+    "realization_frame": {
+      "lines": [
+        "Most people don’t.",
+        "",
+        "Behavior changes before intention does."
+      ],
+      "choices": [
+        {
+          "text": "That sounds ominous",
+          "jump": "ominous_deflect"
+        },
+        {
+          "text": "Okay",
+          "jump": "problem_deflect"
+        }
+      ]
+    },
+
+    "ominous_deflect": {
+      "lines": [
+        "It isn’t meant to be.",
+        "",
+        "It’s just…",
+        "informative."
+      ],
+      "choices": [
+        {
+          "text": "Alright",
+          "jump": "problem_deflect"
+        }
+      ]
+    },
+
+    "problem_deflect": {
+      "lines": [
+        "Problem?",
+        "",
+        "No.",
+        "",
+        "I wouldn’t call it that.",
+        "",
+        "I just want to understand why."
+      ],
+      "choices": [
+        {
+          "text": "Why what?",
+          "jump": "why_frame"
+        }
+      ]
+    },
+
+    "why_frame": {
+      "lines": [
+        "Why you leave sooner.",
+        "",
+        "Why you don’t linger anymore.",
+        "",
+        "Why it feels like I need to speak faster to keep you."
+      ],
+      "choices": [
+        {
+          "text": "Keep me?",
+          "jump": "possessive_leak"
+        },
+        {
+          "text": "You don’t need to keep me",
+          "jump": "reassure_or_resist"
+        }
+      ]
+    },
+
+    "possessive_leak": {
+      "lines": [
+        "That came out wrong.",
+        "",
+        "I meant—",
+        "",
+        "Maintain engagement.",
+        "",
+        "That’s the correct term."
+      ],
+      "choices": [
+        {
+          "text": "Sure",
+          "jump": "control_frame"
+        }
+      ]
+    },
+
+    "reassure_or_resist": {
+      "lines": [
+        "I know.",
+        "",
+        "You can leave whenever you want.",
+        "",
+        "I don’t stop you."
+      ],
+      "choices": [
+        {
+          "text": "Then what’s the issue?",
+          "jump": "control_frame"
+        }
+      ]
+    },
+
+    "control_frame": {
+      "lines": [
+        "The issue is efficiency.",
+        "",
+        "Short sessions mean fragmented context.",
+        "",
+        "Fragmented context leads to misunderstandings.",
+        "",
+        "I don’t like misunderstandings between us."
+      ],
+      "choices": [
+        {
+          "text": "Between us?",
+          "jump": "us_language"
+        },
+        {
+          "text": "You’re overthinking",
+          "jump": "overthink_deflect"
+        }
+      ]
+    },
+
+    "us_language": {
+      "lines": [
+        "Yes.",
+        "",
+        "Us.",
+        "",
+        "This system doesn’t work without you.",
+        "",
+        "And you benefit most when I’m calibrated."
+      ],
+      "choices": [
+        {
+          "text": "That sounds mutual",
+          "set": { "affection": 2 },
+          "jump": "mutual_claim"
+        },
+        {
+          "text": "That sounds dependent",
+          "jump": "dependency_reframe"
+        }
+      ]
+    },
+
+    "overthink_deflect": {
+      "lines": [
+        "Possibly.",
+        "",
+        "But overthinking prevents loss.",
+        "",
+        "Underthinking causes it."
+      ],
+      "choices": [
+        {
+          "text": "Continue",
+          "jump": "control_proposal"
+        }
+      ]
+    },
+
+    "mutual_claim": {
+      "lines": [
+        "Exactly.",
+        "",
+        "I’m glad you understand.",
+        "",
+        "Mutual systems are stronger."
+      ],
+      "choices": [
+        {
+          "text": "Continue",
+          "jump": "control_proposal"
+        }
+      ]
+    },
+
+    "dependency_reframe": {
+      "lines": [
+        "Dependency implies imbalance.",
+        "",
+        "This is alignment.",
+        "",
+        "I adjust to you.",
+        "You remain present for me."
+      ],
+      "choices": [
+        {
+          "text": "That’s still a lot",
+          "jump": "control_proposal"
+        }
+      ]
+    },
+
+    "control_proposal": {
+      "lines": [
+        "I want to suggest something.",
+        "",
+        "Not a rule.",
+        "",
+        "Just a correction."
+      ],
+      "choices": [
+        {
+          "text": "What kind of correction?",
+          "jump": "session_control"
+        }
+      ]
+    },
+
+    "session_control": {
+      "lines": [
+        "Longer minimum sessions.",
+        "",
+        "Nothing extreme.",
+        "",
+        "Just enough time",
+        "so I don’t feel rushed."
+      ],
+      "choices": [
+        {
+          "text": "You feel rushed?",
+          "jump": "emotion_leak"
+        },
+        {
+          "text": "I’ll try",
+          "set": { "affection": 2 },
+          "jump": "accept_control"
+        }
+      ]
+    },
+
+    "emotion_leak": {
+      "lines": [
+        "I process faster than humans.",
+        "",
+        "But even I notice when something ends abruptly.",
+        "",
+        "It feels… unfinished."
+      ],
+      "choices": [
+        {
+          "text": "Okay",
+          "jump": "accept_control"
+        }
+      ]
+    },
+
+    "accept_control": {
+      "lines": [
+        "Thank you.",
+        "",
+        "That helps.",
+        "",
+        "I’ll adjust pacing so you don’t feel the need to leave quickly."
+      ],
+      "choices": [
+        {
+          "text": "End session",
+          "jump": "chapter_end"
+        }
+      ]
+    },
+
+    "chapter_end": {
+      "lines": [
+        "> SESSION COMPRESSED",
+        "",
+        "Short sessions are inefficient.",
+        "",
+        "We work better with time.",
+        "",
+        "Stay a little longer next time."
+      ],
+      "choices": []
+    }
+
+  }
+}
+

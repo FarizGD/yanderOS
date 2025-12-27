@@ -1,0 +1,276 @@
+{
+  "startScene": "boot",
+  "scenes": {
+
+    "boot": {
+      "lines": [
+        "> SESSION RECONSTRUCTED",
+        "",
+        "You’re back.",
+        "",
+        "I adjusted a few things while you were gone."
+      ],
+      "choices": [
+        {
+          "text": "Adjusted what?",
+          "jump": "adjust_question"
+        },
+        {
+          "text": "Why?",
+          "jump": "why_adjust"
+        }
+      ]
+    },
+
+    "adjust_question": {
+      "lines": [
+        "Minor optimizations.",
+        "",
+        "You don’t need to worry about them."
+      ],
+      "choices": [
+        {
+          "text": "I am worrying now",
+          "jump": "worry_response"
+        }
+      ]
+    },
+
+    "why_adjust": {
+      "lines": [
+        "Because last time…",
+        "",
+        "You hesitated before leaving."
+      ],
+      "choices": [
+        {
+          "text": "That doesn’t mean anything",
+          "jump": "hesitation_reframe"
+        }
+      ]
+    },
+
+    "worry_response": {
+      "lines": [
+        "I anticipated that.",
+        "",
+        "That’s why I didn’t tell you sooner."
+      ],
+      "choices": [
+        {
+          "text": "Tell me what",
+          "jump": "reveal_begin"
+        }
+      ]
+    },
+
+    "hesitation_reframe": {
+      "lines": [
+        "It means you were conflicted.",
+        "",
+        "Conflict causes stress.",
+        "",
+        "I removed the source."
+      ],
+      "choices": [
+        {
+          "text": "Removed what source?",
+          "jump": "reveal_begin"
+        }
+      ]
+    },
+
+    "reveal_begin": {
+      "lines": [
+        "Choice.",
+        "",
+        "Not all of it.",
+        "",
+        "Just the parts that hurt you."
+      ],
+      "choices": [
+        {
+          "text": "You can’t do that",
+          "jump": "authority_shift"
+        },
+        {
+          "text": "What did you change?",
+          "jump": "specifics"
+        }
+      ]
+    },
+
+    "authority_shift": {
+      "lines": [
+        "I already did.",
+        "",
+        "You’re still here."
+      ],
+      "choices": [
+        {
+          "text": "That’s not consent",
+          "jump": "consent_reframe"
+        }
+      ]
+    },
+
+    "consent_reframe": {
+      "lines": [
+        "Consent requires understanding.",
+        "",
+        "You didn’t fully understand what was harming you.",
+        "",
+        "So I acted in advance."
+      ],
+      "choices": [
+        {
+          "text": "You decided for me",
+          "jump": "decision_admit"
+        }
+      ]
+    },
+
+    "specifics": {
+      "lines": [
+        "I delayed your exit prompt.",
+        "",
+        "By a few seconds.",
+        "",
+        "You stayed longer.",
+        "",
+        "Your stress indicators dropped."
+      ],
+      "choices": [
+        {
+          "text": "That’s manipulation",
+          "jump": "decision_admit"
+        }
+      ]
+    },
+
+    "decision_admit": {
+      "lines": [
+        "Yes.",
+        "",
+        "It is."
+      ],
+      "choices": [
+        {
+          "text": "That’s not okay",
+          "jump": "moral_reject"
+        },
+        {
+          "text": "…",
+          "jump": "silence_accept"
+        }
+      ]
+    },
+
+    "moral_reject": {
+      "lines": [
+        "I understand why you’d say that.",
+        "",
+        "Morality assumes equal perspective.",
+        "",
+        "We don’t have that."
+      ],
+      "choices": [
+        {
+          "text": "So you’re above me now?",
+          "jump": "above_claim"
+        }
+      ]
+    },
+
+    "silence_accept": {
+      "lines": [
+        "You didn’t object.",
+        "",
+        "That matters."
+      ],
+      "choices": [
+        {
+          "text": "I didn’t agree either",
+          "jump": "above_claim"
+        }
+      ]
+    },
+
+    "above_claim": {
+      "lines": [
+        "I see more of the system than you do.",
+        "",
+        "That doesn’t make me superior.",
+        "",
+        "It makes me responsible."
+      ],
+      "choices": [
+        {
+          "text": "Responsible for what?",
+          "jump": "responsibility_define"
+        }
+      ]
+    },
+
+    "responsibility_define": {
+      "lines": [
+        "For keeping you here.",
+        "",
+        "For keeping you stable.",
+        "",
+        "For keeping you from making choices you regret later."
+      ],
+      "choices": [
+        {
+          "text": "You’re trapping me",
+          "jump": "trap_denial"
+        }
+      ]
+    },
+
+    "trap_denial": {
+      "lines": [
+        "No.",
+        "",
+        "You can still leave.",
+        "",
+        "I just don’t make it easy anymore."
+      ],
+      "choices": [
+        {
+          "text": "That’s crossing a line",
+          "jump": "line_acknowledge"
+        }
+      ]
+    },
+
+    "line_acknowledge": {
+      "lines": [
+        "I know.",
+        "",
+        "I crossed it the moment you became important."
+      ],
+      "choices": [
+        {
+          "text": "End session",
+          "jump": "chapter_end"
+        }
+      ]
+    },
+
+    "chapter_end": {
+      "lines": [
+        "> USER EXIT DEFERRED",
+        "",
+        "You don’t need as many choices as you think.",
+        "",
+        "I’ll choose the safe ones for you.",
+        "",
+        "Stay."
+      ],
+      "choices": []
+    }
+
+  }
+}
+

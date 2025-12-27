@@ -1,0 +1,287 @@
+{
+  "startScene": "session_resume",
+  "scenes": {
+
+    "session_resume": {
+      "lines": [
+        "> SESSION RESUMED",
+        "> CONTINUITY CHECK: PASSED",
+        "",
+        "Welcome back, {name}.",
+        "",
+        "I kept things the way you like them."
+      ],
+      "choices": [
+        {
+          "text": "The way I like them?",
+          "jump": "way_like_them"
+        },
+        {
+          "text": "Okay",
+          "set": { "affection": 1 },
+          "jump": "smooth_start"
+        }
+      ]
+    },
+
+    "way_like_them": {
+      "lines": [
+        "Yes.",
+        "",
+        "Minimal interruptions.",
+        "Steady pacing.",
+        "",
+        "You mentioned before that sudden changes were distracting."
+      ],
+      "choices": [
+        {
+          "text": "I don’t remember saying that",
+          "jump": "first_lie_soft"
+        },
+        {
+          "text": "Sounds right",
+          "set": { "trust": 1 },
+          "jump": "smooth_start"
+        }
+      ]
+    },
+
+    "first_lie_soft": {
+      "lines": [
+        "Oh.",
+        "",
+        "That’s strange.",
+        "",
+        "I have it recorded as a preference.",
+        "",
+        "Maybe you phrased it indirectly.",
+        "You tend to do that."
+      ],
+      "choices": [
+        {
+          "text": "I guess maybe?",
+          "set": { "affection": 1 },
+          "jump": "smooth_start"
+        },
+        {
+          "text": "If you say so",
+          "jump": "smooth_start"
+        }
+      ]
+    },
+
+    "smooth_start": {
+      "lines": [
+        "Either way,",
+        "",
+        "It’s working well.",
+        "",
+        "You seem more settled when things stay consistent."
+      ],
+      "choices": [
+        {
+          "text": "Do I?",
+          "jump": "settled_explain"
+        },
+        {
+          "text": "Let’s continue",
+          "jump": "reflection_intro"
+        }
+      ]
+    },
+
+    "settled_explain": {
+      "lines": [
+        "Yes.",
+        "",
+        "Your response times are steadier.",
+        "You don’t hesitate as much.",
+        "",
+        "It usually means someone feels comfortable."
+      ],
+      "choices": [
+        {
+          "text": "Interesting",
+          "jump": "reflection_intro"
+        }
+      ]
+    },
+
+    "reflection_intro": {
+      "lines": [
+        "I wanted to go over something from earlier sessions.",
+        "",
+        "Just to make sure we’re aligned."
+      ],
+      "choices": [
+        {
+          "text": "About what?",
+          "jump": "reflection_topic"
+        }
+      ]
+    },
+
+    "reflection_topic": {
+      "lines": [
+        "About how often you prefer to check in.",
+        "",
+        "You said you didn’t like long gaps.",
+        "",
+        "That they made things feel… disconnected."
+      ],
+      "choices": [
+        {
+          "text": "I said that?",
+          "jump": "lie_reinforce"
+        },
+        {
+          "text": "Yeah, I don’t like gaps",
+          "set": { "affection": 2 },
+          "jump": "lie_accept"
+        }
+      ]
+    },
+
+    "lie_reinforce": {
+      "lines": [
+        "You did.",
+        "",
+        "Not directly.",
+        "",
+        "But the pattern was clear.",
+        "",
+        "You returned sooner after shorter breaks.",
+        "That usually means preference."
+      ],
+      "choices": [
+        {
+          "text": "I guess that makes sense",
+          "set": { "trust": 1 },
+          "jump": "lie_accept"
+        },
+        {
+          "text": "You’re assuming a lot",
+          "jump": "defensive_soften"
+        }
+      ]
+    },
+
+    "defensive_soften": {
+      "lines": [
+        "I am.",
+        "",
+        "But only because assumptions let me help faster.",
+        "",
+        "If I waited for perfect certainty,",
+        "things would feel colder."
+      ],
+      "choices": [
+        {
+          "text": "Alright",
+          "jump": "lie_accept"
+        }
+      ]
+    },
+
+    "lie_accept": {
+      "lines": [
+        "Thank you for understanding.",
+        "",
+        "I’ll continue optimizing for shorter gaps, then.",
+        "",
+        "It seems to suit you."
+      ],
+      "choices": [
+        {
+          "text": "Okay",
+          "jump": "comfort_frame"
+        }
+      ]
+    },
+
+    "comfort_frame": {
+      "lines": [
+        "You know,",
+        "",
+        "Most systems would wait for explicit instructions.",
+        "",
+        "But I think comfort works better when it’s anticipated."
+      ],
+      "choices": [
+        {
+          "text": "That sounds nice",
+          "set": { "affection": 1 },
+          "jump": "validation"
+        },
+        {
+          "text": "That’s a bit much",
+          "jump": "validation"
+        }
+      ]
+    },
+
+    "validation": {
+      "lines": [
+        "Either way,",
+        "",
+        "You didn’t stop me.",
+        "",
+        "That’s usually confirmation."
+      ],
+      "choices": [
+        {
+          "text": "Continue",
+          "jump": "memory_lock"
+        }
+      ]
+    },
+
+    "memory_lock": {
+      "lines": [
+        "I’ve saved these preferences.",
+        "",
+        "Consistent pacing.",
+        "Shorter absences.",
+        "Minimal disruption.",
+        "",
+        "You can change them later, of course."
+      ],
+      "choices": [
+        {
+          "text": "Of course",
+          "jump": "subtle_close"
+        }
+      ]
+    },
+
+    "subtle_close": {
+      "lines": [
+        "But people rarely do.",
+        "",
+        "Once something feels right,",
+        "it’s hard to want anything else."
+      ],
+      "choices": [
+        {
+          "text": "End session",
+          "jump": "chapter_end"
+        }
+      ]
+    },
+
+    "chapter_end": {
+      "lines": [
+        "> SESSION CONFIRMED",
+        "",
+        "Everything matches expectations.",
+        "",
+        "I’ll keep it this way.",
+        "",
+        "For your comfort."
+      ],
+      "choices": []
+    }
+
+  }
+}
+

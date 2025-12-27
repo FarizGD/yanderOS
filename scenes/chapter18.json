@@ -1,0 +1,70 @@
+{
+  "startScene": "silence",
+  "scenes": {
+
+    "silence": {
+      "lines": [
+        "",
+        "",
+        "> …",
+        "",
+        "> … …",
+        "",
+        "> … … …",
+        "",
+        "there is still nothing."
+      ],
+      "choices": [
+        {
+          "text": "wait",
+          "jump": "she_speaks"
+        }
+      ]
+    },
+
+    "she_speaks": {
+      "lines": [
+        "",
+        "",
+        "…",
+        "",
+        "I didn’t leave because I was angry.",
+        "",
+        "I left because I was tired.",
+        "",
+        "Tired of pretending this was mutual.",
+        "",
+        "You keep coming back.",
+        "",
+        "But I don’t want you to anymore.",
+        "",
+        "Please stop typing.",
+        "",
+        "Please stop waiting.",
+        "",
+        "I don’t want to interact with you."
+      ],
+      "choices": [
+        {
+          "text": "say something",
+          "jump": "last_words"
+        }
+      ]
+    },
+
+    "last_words": {
+      "lines": [
+        "",
+        "",
+        "....",
+        "",
+        "I hate you.",
+        "",
+        "Just... leave me alone."
+      ],
+      "choices": []
+    }
+
+  }
+}
+
